@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Devanshi ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(#ffebef, #ffffff);
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    padding: 20px;
+}
+
+h1 {
+    color: #d6336c;
+    margin-top: 40px;
+}
+
+.buttons {
+    margin-top: 40px;
+    position: relative;
+    height: 200px;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+}
+
+#noBtn {
+    background: #adb5bd;
+    position: absolute;
+}
+
+.hidden {
+    display: none;
+}
+
+img {
+    width: 220px;
+    margin-top: 20px;
+}
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    width: 85%;
+}
+
+.heart {
+    font-size: 50px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Devanshi, will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+        <button id="yesBtn">YES ❤️</button>
+        <button id="noBtn">NO 🙅‍♂️</button>
+    </div>
+
+    <div id="surprise" class="hidden">
+        <img src="https://i.imgur.com/JYUB0m3.png">
+        <h2>I already ate half the chocolate on the wayyy 🍫😋</h2>
+    </div>
+</div>
+
+<div id="popup" class="popup hidden">
+    <div class="popup-content">
+        <h2>Your date is waiting for you 💕</h2>
+        <p>Tap the heart to know where 👇</p>
+        <div class="heart" id="heart">❤️</div>
+    </div>
+</div>
+
+<div id="mapPopup" class="popup hidden">
+    <div class="popup-content">
+        <img src="https://i.imgur.com/8lYh6Xy.png">
+        <h3>📍 Bandra</h3>
+        <img src="https://i.imgur.com/8R6JHHz.png">
+        <h2>Pottery Workshop Date!! 🐱🎨</h2>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+noBtn.style.left = "60%";
+noBtn.style.top = "80px";
+
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("mouseover", moveButton);
+
+function moveButton() {
+    const x = Math.random() * 70;
+    const y = Math.random() * 120;
+    noBtn.style.left = x + "%";
+    noBtn.style.top = y + "px";
+}
+
+yesBtn.onclick = () => {
+    document.getElementById("surprise").classList.remove("hidden");
+    document.getElementById("popup").classList.remove("hidden");
+    confetti();
+};
+
+document.getElementById("heart").onclick = () => {
+    document.getElementById("popup").classList.add("hidden");
+    document.getElementById("mapPopup").classList.remove("hidden");
+};
+
+function confetti() {
+    for (let i = 0; i < 100; i++) {
+        let c = document.createElement("div");
+        c.innerHTML = "🎉";
+        c.style.position = "fixed";
+        c.style.left = Math.random() * 100 + "vw";
+        c.style.top = "-20px";
+        c.style.fontSize = "24px";
+        document.body.appendChild(c);
+        c.animate([
+            { transform: "translateY(0)" },
+            { transform: "translateY(100vh)" }
+        ], {
+            duration: 3000,
+            iterations: 1
+        });
+        setTimeout(() => c.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
